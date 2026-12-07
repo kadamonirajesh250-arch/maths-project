@@ -5,9 +5,6 @@
 const state = {
   size: 3,
   examples: [],
-  lastResponse: null,
-  activeSection: "home",
-  activeStepTab: "all",
 };
 
 const DEFAULT_3X3 = {
@@ -56,7 +53,6 @@ function renderMathInContainer(el) {
 }
 
 function setActiveSection(sectionId) {
-  state.activeSection = sectionId;
   document.querySelectorAll(".page-section").forEach((sec) => {
     sec.classList.toggle("active", sec.id === `section-${sectionId}`);
   });
@@ -279,7 +275,6 @@ function clearInputs() {
 }
 
 function renderResults(payload) {
-  state.lastResponse = payload;
   const { solution, analysis, visualizations } = payload;
 
   document.getElementById("resultsContainer").classList.remove("hidden");

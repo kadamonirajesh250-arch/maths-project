@@ -129,11 +129,3 @@ EXAMPLES: list[dict[str, Any]] = [
 def get_examples() -> list[dict[str, Any]]:
     """Return all predefined academic linear system examples."""
     return EXAMPLES
-
-
-def get_example_by_id(example_id: str) -> dict[str, Any] | None:
-    """Lookup a single example by its identifier."""
-    for item in EXAMPLES:
-        if item["id"] == example_id:
-            return item
-    return None

@@ -363,11 +363,6 @@
       }
     }
 
-    toggleAutoRotate() {
-      this.autoRotate = !this.autoRotate;
-      return this.autoRotate;
-    }
-
     togglePlay() {
       this.playing = !this.playing;
       return this.playing;
@@ -581,7 +576,7 @@
       this.revealStart = performance.now();
     }
 
-    _buildPlaneQuad(a, b, c, d, animScale) {
+    _buildPlaneQuad(a, b, c, animScale) {
       // Plane equation in local coordinates centered at solution (0,0,0): a*u + b*v + c*w = 0
       // (since X is shifted to origin, a*dx1 + b*dx2 + c*dx3 = 0)
       const normLen = Math.hypot(a, b, c);
@@ -670,7 +665,7 @@
         const a = A[i][0];
         const b = A[i][1];
         const c = n >= 3 ? A[i][2] : 0;
-        const pts = this._buildPlaneQuad(a, b, c, 0, eased);
+        const pts = this._buildPlaneQuad(a, b, c, eased);
         if (!pts) continue;
         const projPts = pts.map((p) => project3D(p, this.cam, width, height));
         const avgDepth = projPts.reduce((s, p) => s + p.depth, 0) / 4;

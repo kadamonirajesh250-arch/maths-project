@@ -288,7 +288,6 @@ def _plot_matrices_3d(lu_result: dict[str, Any]) -> str:
         ax = fig.add_subplot(1, 3, idx, projection="3d")
         vals = mat.ravel()
         dz = np.abs(vals)
-        z0 = np.zeros_like(dz)
         colors = [pos_color if v >= 0 else neg_color for v in vals]
 
         # Plot heights using signed displacement from z=0 so negative entries extend downward cleanly

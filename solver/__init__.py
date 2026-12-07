@@ -6,7 +6,7 @@ from .lu_decomposition import (
     solve_lu_doolittle,
 )
 from .numerical_analysis import analyze_numerical_accuracy
-from .examples import get_examples, get_example_by_id
+from .examples import get_examples
 
 __all__ = [
     "LUValidationError",
@@ -14,5 +14,4 @@ __all__ = [
     "solve_lu_doolittle",
     "analyze_numerical_accuracy",
     "get_examples",
-    "get_example_by_id",
 ]
