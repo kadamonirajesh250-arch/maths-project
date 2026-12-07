@@ -423,10 +423,15 @@ function renderResults(payload) {
     document.getElementById("vizEmptyState").classList.add("hidden");
     document.getElementById("vizGallery").classList.remove("hidden");
 
+    const img3d = document.getElementById("imgMatrices3d");
     const imgHeat = document.getElementById("imgMatricesHeatmap");
     const imgElem = document.getElementById("imgElementsComparison");
     const imgErr = document.getElementById("imgErrorAnalysis");
 
+    if (img3d && visualizations.matrices_3d) {
+      img3d.src = visualizations.matrices_3d;
+      document.getElementById("downloadMatrices3d").href = visualizations.matrices_3d;
+    }
     imgHeat.src = visualizations.matrices_heatmap;
     imgElem.src = visualizations.elements_comparison;
     imgErr.src = visualizations.error_analysis;
@@ -435,6 +440,10 @@ function renderResults(payload) {
     document.getElementById("downloadElements").href = visualizations.elements_comparison;
     document.getElementById("downloadErrors").href = visualizations.error_analysis;
   }
+
+  // Update interactive 3D Matrix & Planes stages
+  if (state.matrix3dStage) state.matrix3dStage.setData(solution);
+  if (state.planes3dStage) state.planes3dStage.setData(solution);
 
   renderMathInContainer(document.getElementById("resultsContainer"));
 }
@@ -556,14 +565,44 @@ async function checkApiHealth() {
 }
 
 function setupStepTabs() {
-  document.querySelectorAll(".step-tab").forEach((tab) => {
+  const tabs = document.querySelectorAll(".step-tab[data-step-tab]");
+  tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.stepTab;
-      document.querySelectorAll(".step-tab").forEach((t) => t.classList.toggle("active", t === tab));
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
       document.getElementById("stepGroupDecomp").classList.toggle("hidden", target !== "all" && target !== "decomp");
       document.getElementById("stepGroupForward").classList.toggle("hidden", target !== "all" && target !== "forward");
       document.getElementById("stepGroupBackward").classList.toggle("hidden", target !== "all" && target !== "backward");
     });
+  });
+}
+
+function setup3DControls() {
+  if (!window.LU3D) return;
+  window.LU3D.initHero3D("hero3dCanvas");
+  window.LU3D.init3DCardTilt();
+
+  state.matrix3dStage = new window.LU3D.LU3DMatrixStage("calc3dMatrixCanvas", "calc3dMatrixHud");
+  state.planes3dStage = new window.LU3D.LU3DPlanesStage("calc3dPlanesCanvas", "calc3dPlanesHud");
+
+  const modeBtns = document.querySelectorAll(".step-tab[data-3d-mode]");
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      state.matrix3dStage?.setMode(btn.dataset["3dMode"]);
+    });
+  });
+
+  const playBtn = document.getElementById("toggle3dPlayBtn");
+  playBtn?.addEventListener("click", () => {
+    if (!state.matrix3dStage) return;
+    const isPlaying = state.matrix3dStage.togglePlay();
+    playBtn.textContent = isPlaying ? "Pause" : "Play";
+  });
+
+  document.getElementById("reset3dCamBtn")?.addEventListener("click", () => {
+    state.matrix3dStage?.resetCamera();
+    state.planes3dStage?.resetCamera();
   });
 }
 
@@ -614,6 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("clearBtn").addEventListener("click", clearInputs);
 
   setupStepTabs();
+  setup3DControls();
   buildMatrixInputs(3, DEFAULT_3X3);
   checkApiHealth();
   fetchExamples();

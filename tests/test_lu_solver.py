@@ -142,17 +142,21 @@ def test_visualizations_generate_base64_pngs() -> None:
     analysis = analyze_numerical_accuracy(result, expected_solution=[2.0, 1.0])
     plots = generate_visualizations(result, analysis)
 
-    for key in ("matrices_heatmap", "elements_comparison", "error_analysis"):
+    for key in ("matrices_heatmap", "elements_comparison", "error_analysis", "matrices_3d"):
         assert key in plots
         assert plots[key].startswith("data:image/png;base64,")
         assert len(plots[key]) > 1000
 
 
 def test_fastapi_endpoints() -> None:
-    """Verify root page, health, examples, and /api/solve endpoints."""
+    """Verify root page, static 3D assets, health, examples, and /api/solve endpoints."""
     home_res = client.get("/")
     assert home_res.status_code == 200
     assert "LU Decomposition" in home_res.text
+
+    lu3d_res = client.get("/static/js/lu3d.js")
+    assert lu3d_res.status_code == 200
+    assert "LU3DMatrixStage" in lu3d_res.text
 
     health_res = client.get("/api/health")
     assert health_res.status_code == 200
@@ -178,6 +182,7 @@ def test_fastapi_endpoints() -> None:
     assert payload["solution"]["pivoting_used"] is True
     assert np.allclose(payload["solution"]["X"], [1.0, 2.0, 3.0], atol=1e-10)
     assert payload["visualizations"]["matrices_heatmap"].startswith("data:image/png;base64,")
+    assert payload["visualizations"]["matrices_3d"].startswith("data:image/png;base64,")
 
     singular_res = client.post(
         "/api/solve",

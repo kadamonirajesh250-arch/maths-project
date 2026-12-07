@@ -77,20 +77,26 @@
     <main class="main-content">
       <!-- A. HOME SECTION -->
       <section id="section-home" class="page-section active">
-        <div class="hero-card">
-          <div class="hero-eyebrow">Academic Numerical Computing Project</div>
-          <h2 class="hero-title">Numerical Analysis of Linear Systems Using LU Decomposition</h2>
-          <p class="hero-lead">
-            An interactive computational platform demonstrating how systems of linear equations
-            <span class="math-inline">\(AX = B\)</span> are factored into unit lower triangular
-            (<span class="math-inline">\(L\)</span>) and upper triangular (<span class="math-inline">\(U\)</span>)
-            matrices using <strong>Doolittle's method with partial pivoting</strong> (<span class="math-inline">\(PA = LU\)</span>),
-            followed by forward/backward substitution, error diagnostics, and matrix visualizations.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" data-nav="calculator">Open LU Calculator</button>
-            <button class="btn btn-secondary" data-nav="examples">Try 6 Verified Examples</button>
-            <button class="btn btn-ghost" data-nav="theory">Read Mathematical Theory</button>
+        <div class="hero-card hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">Academic Numerical Computing Project</div>
+            <h2 class="hero-title">Numerical Analysis of Linear Systems Using LU Decomposition</h2>
+            <p class="hero-lead">
+              An interactive 3D computational platform demonstrating how systems of linear equations
+              <span class="math-inline">\(AX = B\)</span> are factored into unit lower triangular
+              (<span class="math-inline">\(L\)</span>) and upper triangular (<span class="math-inline">\(U\)</span>)
+              matrices using <strong>Doolittle's method with partial pivoting</strong> (<span class="math-inline">\(PA = LU\)</span>),
+              complete with live 3D matrix morphing, geometric plane intersections, and error diagnostics.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="calculator">Open LU Calculator</button>
+              <button class="btn btn-secondary" data-nav="examples">Try 6 Verified Examples</button>
+              <button class="btn btn-ghost" data-nav="theory">Read Mathematical Theory</button>
+            </div>
+          </div>
+          <div class="hero-3d-wrap">
+            <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Interactive 3D LU Decomposition morph animation"></canvas>
+            <div class="hero-3d-caption">Interactive 3D Lattice &bull; Move cursor to tilt</div>
           </div>
         </div>
 
@@ -371,6 +377,35 @@
             <div id="matricesDisplayGrid" class="matrices-display-grid"></div>
           </article>
 
+          <!-- Interactive 3D Animation Stage -->
+          <article class="card stage-3d-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Interactive 3D Matrix &amp; Solution Geometry</h3>
+                <p class="muted">Drag to orbit in 3D, scroll to zoom, or scrub through live Doolittle elimination morphing.</p>
+              </div>
+              <div class="stage-3d-controls">
+                <button class="step-tab active" data-3d-mode="playback" type="button">3D Step Playback</button>
+                <button class="step-tab" data-3d-mode="A" type="button">Matrix A</button>
+                <button class="step-tab" data-3d-mode="L" type="button">Lower L</button>
+                <button class="step-tab" data-3d-mode="U" type="button">Upper U</button>
+                <button class="step-tab" data-3d-mode="P" type="button">Perm P</button>
+                <button id="toggle3dPlayBtn" class="btn btn-ghost btn-sm" type="button">Pause</button>
+                <button id="reset3dCamBtn" class="btn btn-ghost btn-sm" type="button">Reset 3D View</button>
+              </div>
+            </div>
+            <div class="stage-3d-grid">
+              <div class="stage-3d-panel">
+                <div id="calc3dMatrixHud" class="stage-3d-hud">3D Matrix Extrusion</div>
+                <canvas id="calc3dMatrixCanvas" class="stage-3d-canvas"></canvas>
+              </div>
+              <div class="stage-3d-panel">
+                <div id="calc3dPlanesHud" class="stage-3d-hud">3D Planes &amp; Intersection X*</div>
+                <canvas id="calc3dPlanesCanvas" class="stage-3d-canvas"></canvas>
+              </div>
+            </div>
+          </article>
+
           <!-- E. Step-by-Step Solution -->
           <article class="card">
             <div class="card-header-row">
@@ -429,7 +464,7 @@
           <div class="inline-cta-card">
             <div>
               <h4>Graphical Plots Ready</h4>
-              <p>Inspect the generated Matplotlib matrix heatmaps, element verification, and log-scale error charts.</p>
+              <p>Inspect the generated Matplotlib 3D bar charts, heatmaps, element verification, and log-scale error charts.</p>
             </div>
             <button class="btn btn-primary" data-nav="visualizations">View Visualizations</button>
           </div>
@@ -440,15 +475,15 @@
       <section id="section-visualizations" class="page-section">
         <div class="section-header">
           <div>
-            <span class="section-tag">Matplotlib Analytics</span>
-            <h2>Matrix &amp; Numerical Error Visualizations</h2>
+            <span class="section-tag">3D &amp; Matplotlib Analytics</span>
+            <h2>3D &amp; Numerical Error Visualizations</h2>
           </div>
           <button class="btn btn-secondary" data-nav="calculator">Modify System in Calculator</button>
         </div>
 
         <div id="vizEmptyState" class="card empty-state">
           <h3>No System Solved Yet</h3>
-          <p>Run a calculation in the Calculator or load an Example Problem to generate Matplotlib heatmaps and numerical error plots.</p>
+          <p>Run a calculation in the Calculator or load an Example Problem to generate 3D interactive animations, Matplotlib 3D charts, heatmaps, and numerical error plots.</p>
           <button class="btn btn-primary" data-nav="calculator">Go to Calculator</button>
         </div>
 
@@ -456,7 +491,20 @@
           <article class="card viz-card">
             <div class="card-header-row">
               <div>
-                <h3>1. Matrix Structure Heatmaps (A, L, U, and P)</h3>
+                <h3>1. Matplotlib 3D Matrix Elevation (A, L, and U)</h3>
+                <p class="muted">3D bar elevation plot displaying positive/negative magnitudes and triangular structure in 3D space.</p>
+              </div>
+              <a id="downloadMatrices3d" class="btn btn-ghost btn-sm" download="lu_matrices_3d.png">Download PNG</a>
+            </div>
+            <div class="viz-img-frame">
+              <img id="imgMatrices3d" alt="3D bar plots of matrices A, L, and U" />
+            </div>
+          </article>
+
+          <article class="card viz-card">
+            <div class="card-header-row">
+              <div>
+                <h3>2. Matrix Structure Heatmaps (A, L, U, and P)</h3>
                 <p class="muted">Color-coded cell magnitudes illustrating lower/upper triangular zeros and pivot swaps.</p>
               </div>
               <a id="downloadHeatmap" class="btn btn-ghost btn-sm" download="lu_matrices_heatmap.png">Download PNG</a>
@@ -469,7 +517,7 @@
           <article class="card viz-card">
             <div class="card-header-row">
               <div>
-                <h3>2. Comparison of Matrix Elements &amp; Row Norms</h3>
+                <h3>3. Comparison of Matrix Elements &amp; Row Norms</h3>
                 <p class="muted">Verifies element-wise reconstruction A vs P<sup>T</sup>LU and compares row L<sub>2</sub> norms across A, L, and U.</p>
               </div>
               <a id="downloadElements" class="btn btn-ghost btn-sm" download="lu_elements_comparison.png">Download PNG</a>
@@ -482,7 +530,7 @@
           <article class="card viz-card">
             <div class="card-header-row">
               <div>
-                <h3>3. Numerical Error &amp; Residual Analysis</h3>
+                <h3>4. Numerical Error &amp; Residual Analysis</h3>
                 <p class="muted">Log-scale audit of component residuals, factorization error ||PA - LU||<sub>F</sub>, and solution accuracy relative to machine epsilon.</p>
               </div>
               <a id="downloadErrors" class="btn btn-ghost btn-sm" download="lu_error_analysis.png">Download PNG</a>
@@ -628,6 +676,7 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="/static/js/lu3d.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>

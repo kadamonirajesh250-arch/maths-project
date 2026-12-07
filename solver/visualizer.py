@@ -107,7 +107,7 @@ def _plot_matrix_heatmaps(lu_result: dict[str, Any]) -> str:
                     ha="center",
                     va="center",
                     fontsize=font_size,
-                    fontweight="semibold",
+                    fontweight="bold",
                     color=txt_color,
                 )
 
@@ -258,10 +258,68 @@ def _plot_error_analysis(lu_result: dict[str, Any], analysis: dict[str, Any]) ->
             ha="center",
             va="bottom",
             fontsize=8,
-            fontweight="semibold",
+            fontweight="bold",
             color="#1e293b",
         )
 
+    plt.tight_layout()
+    return _fig_to_data_uri(fig)
+
+
+def _plot_matrices_3d(lu_result: dict[str, Any]) -> str:
+    """Create side-by-side 3D bar plots for Original A, Lower L, and Upper U."""
+    A = np.array(lu_result["A"], dtype=np.float64)
+    L = np.array(lu_result["L"], dtype=np.float64)
+    U = np.array(lu_result["U"], dtype=np.float64)
+    n = A.shape[0]
+
+    fig = plt.figure(figsize=(12.6, 4.4))
+    specs = [
+        ("3D Matrix A", A, "#2563eb", "#ef4444"),
+        ("3D Lower Triangular L", L, "#0d9488", "#f59e0b"),
+        ("3D Upper Triangular U", U, "#4f46e5", "#ec4899"),
+    ]
+
+    xpos, ypos = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    xpos = xpos.ravel()
+    ypos = ypos.ravel()
+
+    for idx, (title, mat, pos_color, neg_color) in enumerate(specs, start=1):
+        ax = fig.add_subplot(1, 3, idx, projection="3d")
+        vals = mat.ravel()
+        dz = np.abs(vals)
+        z0 = np.zeros_like(dz)
+        colors = [pos_color if v >= 0 else neg_color for v in vals]
+
+        # Plot heights using signed displacement from z=0 so negative entries extend downward cleanly
+        ax.bar3d(
+            xpos - 0.32,
+            ypos - 0.32,
+            np.minimum(vals, 0.0),
+            0.64,
+            0.64,
+            np.maximum(dz, 1e-6),
+            color=colors,
+            alpha=0.88,
+            edgecolor="#0f172a",
+            linewidth=0.35,
+            shade=True,
+        )
+        ax.set_title(title, fontsize=10.5, fontweight="bold", color="#0f172a", pad=8)
+        ax.set_xticks(range(n))
+        ax.set_yticks(range(n))
+        ax.set_xticklabels([f"c{j + 1}" for j in range(n)], fontsize=7.5)
+        ax.set_yticklabels([f"r{i + 1}" for i in range(n)], fontsize=7.5)
+        ax.tick_params(axis="z", labelsize=7.5)
+        ax.view_init(elev=26, azim=-48)
+
+    fig.suptitle(
+        "3D Magnitude & Sign Elevation of A, L, and U (Blue/Teal = Positive, Red/Amber = Negative)",
+        fontsize=11.5,
+        fontweight="bold",
+        color="#1e293b",
+        y=1.01,
+    )
     plt.tight_layout()
     return _fig_to_data_uri(fig)
 
@@ -275,4 +333,5 @@ def generate_visualizations(
         "matrices_heatmap": _plot_matrix_heatmaps(lu_result),
         "elements_comparison": _plot_element_comparison(lu_result),
         "error_analysis": _plot_error_analysis(lu_result, analysis),
+        "matrices_3d": _plot_matrices_3d(lu_result),
     }
