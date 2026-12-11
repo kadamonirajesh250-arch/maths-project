@@ -36,29 +36,13 @@
           <span class="nav-num">01</span>
           <span>Home Overview</span>
         </button>
-        <button class="nav-link" data-section="theory">
-          <span class="nav-num">02</span>
-          <span>Mathematical Theory</span>
-        </button>
         <button class="nav-link" data-section="calculator">
-          <span class="nav-num">03</span>
+          <span class="nav-num">02</span>
           <span>Calculator &amp; Steps</span>
         </button>
-        <button class="nav-link" data-section="visualizations">
-          <span class="nav-num">04</span>
-          <span>Visualizations</span>
-        </button>
         <button class="nav-link" data-section="examples">
-          <span class="nav-num">05</span>
+          <span class="nav-num">03</span>
           <span>Example Problems</span>
-        </button>
-        <button class="nav-link" data-section="applications">
-          <span class="nav-num">06</span>
-          <span>Applications</span>
-        </button>
-        <button class="nav-link" data-section="about">
-          <span class="nav-num">07</span>
-          <span>About Project</span>
         </button>
       </nav>
 
@@ -91,7 +75,6 @@
             <div class="hero-actions">
               <button class="btn btn-primary" data-nav="calculator">Open LU Calculator</button>
               <button class="btn btn-secondary" data-nav="examples">Try 6 Verified Examples</button>
-              <button class="btn btn-ghost" data-nav="theory">Read Mathematical Theory</button>
             </div>
           </div>
           <div class="hero-3d-wrap">
@@ -117,9 +100,9 @@
             <p class="stat-desc">Computes <span class="math-inline">\(\|AX-B\|_2\)</span>, <span class="math-inline">\(\|PA-LU\|_F\)</span>, and condition number <span class="math-inline">\(\kappa_2(A)\)</span>.</p>
           </article>
           <article class="stat-card">
-            <div class="stat-label">Graphical Insights</div>
-            <div class="stat-value">Matplotlib Plots</div>
-            <p class="stat-desc">Annotated heatmaps of A, L, U, P, element checks, and log-scale error charts.</p>
+            <div class="stat-label">3D Visualization</div>
+            <div class="stat-value">Interactive 3D</div>
+            <p class="stat-desc">Live 3D matrix step playback and geometric equation plane intersections.</p>
           </article>
         </div>
 
@@ -130,152 +113,22 @@
               <li><strong>Input or Select System:</strong> Enter coefficients for <span class="math-inline">\(A\)</span> and <span class="math-inline">\(B\)</span> (or pick an engineering example).</li>
               <li><strong>Factorize <span class="math-inline">\(PA = LU\)</span>:</strong> Apply Doolittle elimination with partial pivoting to prevent zero/small pivots.</li>
               <li><strong>Two-Stage Solve:</strong> Solve <span class="math-inline">\(LY = PB\)</span> via forward substitution, then <span class="math-inline">\(UX = Y\)</span> via backward substitution.</li>
-              <li><strong>Audit Accuracy:</strong> Inspect residuals, relative errors, condition numbers, and Matplotlib figures.</li>
+              <li><strong>Audit Accuracy &amp; 3D Geometry:</strong> Inspect residuals, relative errors, condition numbers, and live 3D animations.</li>
             </ol>
           </article>
 
           <article class="card">
             <h3>Quick Navigation</h3>
             <div class="quick-nav-grid">
-              <button class="quick-tile" data-nav="theory">
-                <strong>Theory &amp; Proofs</strong>
-                <span>Formulas, pivoting, complexity &amp; limitations</span>
-              </button>
               <button class="quick-tile" data-nav="calculator">
                 <strong>Interactive Solver</strong>
-                <span>Step-by-step elimination &amp; substitutions</span>
+                <span>Step-by-step elimination, 3D stage &amp; substitutions</span>
               </button>
-              <button class="quick-tile" data-nav="visualizations">
-                <strong>Matrix Plots</strong>
-                <span>Heatmaps &amp; numerical error spectra</span>
-              </button>
-              <button class="quick-tile" data-nav="applications">
-                <strong>Engineering Uses</strong>
-                <span>Circuits, structures, economics &amp; physics</span>
+              <button class="quick-tile" data-nav="examples">
+                <strong>Example Problems</strong>
+                <span>6 verified 2&times;2 to 5&times;5 benchmark systems</span>
               </button>
             </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- B. THEORY SECTION -->
-      <section id="section-theory" class="page-section">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Mathematical Foundations</span>
-            <h2>Theory of LU Decomposition</h2>
-          </div>
-          <button class="btn btn-primary" data-nav="calculator">Test in Calculator</button>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>1. Systems of Linear Equations</h3>
-            <p>
-              A linear system of <span class="math-inline">\(n\)</span> equations in <span class="math-inline">\(n\)</span> unknowns is written compactly in matrix form as:
-            </p>
-            <div class="math-block">
-              $$AX = B, \quad A \in \mathbb{R}^{n \times n}, \quad X, B \in \mathbb{R}^n$$
-            </div>
-            <p>
-              When <span class="math-inline">\(\det(A) \neq 0\)</span>, the matrix <span class="math-inline">\(A\)</span> is non-singular and admits a unique solution <span class="math-inline">\(X = A^{-1}B\)</span>. Directly computing <span class="math-inline">\(A^{-1}\)</span> is numerically wasteful and less stable than triangular factorization.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>2. Definition of LU Decomposition</h3>
-            <p>
-              LU Decomposition expresses a square matrix <span class="math-inline">\(A\)</span> (or row-permuted <span class="math-inline">\(PA\)</span>) as the product of a <strong>lower triangular matrix</strong> <span class="math-inline">\(L\)</span> and an <strong>upper triangular matrix</strong> <span class="math-inline">\(U\)</span>:
-            </p>
-            <div class="math-block">
-              $$PA = LU$$
-            </div>
-            <p>
-              Here <span class="math-inline">\(P\)</span> is a permutation matrix (<span class="math-inline">\(P = I\)</span> when no row swaps are needed). Factoring <span class="math-inline">\(A\)</span> once allows solving <span class="math-inline">\(AX = B_k\)</span> for many different right-hand sides <span class="math-inline">\(B_k\)</span> efficiently.
-            </p>
-          </article>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>3. Lower Triangular Matrix (<span class="math-inline">\(L\)</span>)</h3>
-            <p>
-              In <strong>Doolittle's method</strong>, <span class="math-inline">\(L\)</span> is <em>unit lower triangular</em>: all entries above the main diagonal are zero and every diagonal entry equals <span class="math-inline">\(1\)</span>:
-            </p>
-            <div class="math-block">
-              $$L = \begin{bmatrix} 1 & 0 & \cdots & 0 \\ l_{21} & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{n1} & l_{n2} & \cdots & 1 \end{bmatrix}$$
-            </div>
-            <p>Each sub-diagonal entry <span class="math-inline">\(l_{ik}\)</span> stores the Gaussian elimination multiplier used to zero out position <span class="math-inline">\((i, k)\)</span>.</p>
-          </article>
-
-          <article class="card">
-            <h3>4. Upper Triangular Matrix (<span class="math-inline">\(U\)</span>)</h3>
-            <p>
-              The matrix <span class="math-inline">\(U\)</span> has zeros strictly below the main diagonal and holds the active pivots <span class="math-inline">\(u_{kk}\)</span> on its diagonal:
-            </p>
-            <div class="math-block">
-              $$U = \begin{bmatrix} u_{11} & u_{12} & \cdots & u_{1n} \\ 0 & u_{22} & \cdots & u_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & u_{nn} \end{bmatrix}$$
-            </div>
-            <p>Because <span class="math-inline">\(\det(L) = 1\)</span> and <span class="math-inline">\(\det(P) = (-1)^s\)</span>, the determinant of <span class="math-inline">\(A\)</span> follows immediately: <span class="math-inline">\(\det(A) = (-1)^s \prod_{i=1}^{n} u_{ii}\)</span>.</p>
-          </article>
-        </div>
-
-        <article class="card">
-          <h3>5. Doolittle Mathematical Formulas &amp; Working Principles</h3>
-          <div class="card-grid three-col">
-            <div class="subcard">
-              <h4>Phase 1: Doolittle Factorization</h4>
-              <p>At column <span class="math-inline">\(k\)</span>, select pivot row <span class="math-inline">\(p \ge k\)</span> maximizing <span class="math-inline">\(|u_{pk}|\)</span> and swap rows <span class="math-inline">\(k \leftrightarrow p\)</span>. Then for <span class="math-inline">\(i > k\)</span>:</p>
-              <div class="math-block compact">
-                $$l_{ik} = \frac{u_{ik}}{u_{kk}}, \quad u_{ij} \leftarrow u_{ij} - l_{ik} u_{kj}$$
-              </div>
-            </div>
-            <div class="subcard">
-              <h4>Phase 2: Forward Substitution (<span class="math-inline">\(LY = PB\)</span>)</h4>
-              <p>Solve sequentially from <span class="math-inline">\(i = 1\)</span> to <span class="math-inline">\(n\)</span> using <span class="math-inline">\(l_{ii} = 1\)</span>:</p>
-              <div class="math-block compact">
-                $$y_i = (PB)_i - \sum_{j=1}^{i-1} l_{ij} y_j$$
-              </div>
-            </div>
-            <div class="subcard">
-              <h4>Phase 3: Backward Substitution (<span class="math-inline">\(UX = Y\)</span>)</h4>
-              <p>Solve in reverse from <span class="math-inline">\(i = n\)</span> down to <span class="math-inline">\(1\)</span>:</p>
-              <div class="math-block compact">
-                $$x_i = \frac{1}{u_{ii}} \left( y_i - \sum_{j=i+1}^{n} u_{ij} x_j \right)$$
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>6. Advantages &amp; Limitations</h3>
-            <div class="pros-cons">
-              <div>
-                <h4 class="text-success">Advantages</h4>
-                <ul class="styled-list">
-                  <li><strong>Multi-RHS Efficiency:</strong> Factorization takes <span class="math-inline">\(\mathcal{O}(\frac{2}{3}n^3)\)</span> flops once; each new <span class="math-inline">\(B\)</span> costs only <span class="math-inline">\(\mathcal{O}(2n^2)\)</span>.</li>
-                  <li><strong>In-Place Storage:</strong> <span class="math-inline">\(L\)</span> and <span class="math-inline">\(U\)</span> fit inside a single <span class="math-inline">\(n \times n\)</span> array.</li>
-                  <li><strong>Fast Determinant &amp; Inverse:</strong> Determinant is the signed product of diagonal pivots of <span class="math-inline">\(U\)</span>.</li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="text-warn">Limitations</h4>
-                <ul class="styled-list">
-                  <li><strong>Zero / Small Pivots:</strong> Fails without partial pivoting (<span class="math-inline">\(PA=LU\)</span>) when a leading minor is zero.</li>
-                  <li><strong>Singular Systems:</strong> Cannot produce a unique solution when <span class="math-inline">\(\det(A) = 0\)</span>.</li>
-                  <li><strong>Fill-in for Sparse Matrices:</strong> Large sparse matrices can lose sparsity unless reordered.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3>7. Real-World Relevance</h3>
-            <p>
-              LU Decomposition sits at the core of industrial linear algebra libraries (LAPACK <code>dgetrf</code>, NumPy <code>linalg.solve</code>, SciPy, MATLAB backslash). Whenever physical laws are discretized or linearized—such as circuit nodal equations, finite-element stiffness matrices, or implicit time-stepping in fluid dynamics—the same coefficient matrix must often be solved repeatedly across changing load vectors or time steps.
-            </p>
-            <button class="btn btn-secondary mt-sm" data-nav="applications">Explore Detailed Applications</button>
           </article>
         </div>
       </section>
@@ -459,86 +312,6 @@
               </table>
             </div>
           </article>
-
-          <!-- Quick link to Visualizations -->
-          <div class="inline-cta-card">
-            <div>
-              <h4>Graphical Plots Ready</h4>
-              <p>Inspect the generated Matplotlib 3D bar charts, heatmaps, element verification, and log-scale error charts.</p>
-            </div>
-            <button class="btn btn-primary" data-nav="visualizations">View Visualizations</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- G. VISUALIZATION SECTION -->
-      <section id="section-visualizations" class="page-section">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">3D &amp; Matplotlib Analytics</span>
-            <h2>3D &amp; Numerical Error Visualizations</h2>
-          </div>
-          <button class="btn btn-secondary" data-nav="calculator">Modify System in Calculator</button>
-        </div>
-
-        <div id="vizEmptyState" class="card empty-state">
-          <h3>No System Solved Yet</h3>
-          <p>Run a calculation in the Calculator or load an Example Problem to generate 3D interactive animations, Matplotlib 3D charts, heatmaps, and numerical error plots.</p>
-          <button class="btn btn-primary" data-nav="calculator">Go to Calculator</button>
-        </div>
-
-        <div id="vizGallery" class="viz-gallery hidden">
-          <article class="card viz-card">
-            <div class="card-header-row">
-              <div>
-                <h3>1. Matplotlib 3D Matrix Elevation (A, L, and U)</h3>
-                <p class="muted">3D bar elevation plot displaying positive/negative magnitudes and triangular structure in 3D space.</p>
-              </div>
-              <a id="downloadMatrices3d" class="btn btn-ghost btn-sm" download="lu_matrices_3d.png">Download PNG</a>
-            </div>
-            <div class="viz-img-frame">
-              <img id="imgMatrices3d" alt="3D bar plots of matrices A, L, and U" />
-            </div>
-          </article>
-
-          <article class="card viz-card">
-            <div class="card-header-row">
-              <div>
-                <h3>2. Matrix Structure Heatmaps (A, L, U, and P)</h3>
-                <p class="muted">Color-coded cell magnitudes illustrating lower/upper triangular zeros and pivot swaps.</p>
-              </div>
-              <a id="downloadHeatmap" class="btn btn-ghost btn-sm" download="lu_matrices_heatmap.png">Download PNG</a>
-            </div>
-            <div class="viz-img-frame">
-              <img id="imgMatricesHeatmap" alt="Heatmaps of matrices A, L, U, and P" />
-            </div>
-          </article>
-
-          <article class="card viz-card">
-            <div class="card-header-row">
-              <div>
-                <h3>3. Comparison of Matrix Elements &amp; Row Norms</h3>
-                <p class="muted">Verifies element-wise reconstruction A vs P<sup>T</sup>LU and compares row L<sub>2</sub> norms across A, L, and U.</p>
-              </div>
-              <a id="downloadElements" class="btn btn-ghost btn-sm" download="lu_elements_comparison.png">Download PNG</a>
-            </div>
-            <div class="viz-img-frame">
-              <img id="imgElementsComparison" alt="Matrix elements comparison chart" />
-            </div>
-          </article>
-
-          <article class="card viz-card">
-            <div class="card-header-row">
-              <div>
-                <h3>4. Numerical Error &amp; Residual Analysis</h3>
-                <p class="muted">Log-scale audit of component residuals, factorization error ||PA - LU||<sub>F</sub>, and solution accuracy relative to machine epsilon.</p>
-              </div>
-              <a id="downloadErrors" class="btn btn-ghost btn-sm" download="lu_error_analysis.png">Download PNG</a>
-            </div>
-            <div class="viz-img-frame">
-              <img id="imgErrorAnalysis" alt="Numerical error analysis chart" />
-            </div>
-          </article>
         </div>
       </section>
 
@@ -554,122 +327,6 @@
           Six curated systems spanning 2&times;2 to 5&times;5 dimensions, partial pivoting cases, engineering models, and an ill-conditioned scaled Hilbert system. Every example includes an exact expected solution verified against NumPy.
         </p>
         <div id="examplesGrid" class="examples-grid"></div>
-      </section>
-
-      <!-- I. APPLICATIONS SECTION -->
-      <section id="section-applications" class="page-section">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Real-World Impact</span>
-            <h2>Engineering &amp; Scientific Applications</h2>
-          </div>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card app-card">
-            <span class="app-badge">01 &bull; Electrical Engineering</span>
-            <h3>Electrical Circuit Analysis</h3>
-            <p>
-              Applying Kirchhoff's Current Law (KCL) and Ohm's Law in Modified Nodal Analysis yields <span class="math-inline">\(GV = I\)</span>, where <span class="math-inline">\(G\)</span> is the conductance matrix, <span class="math-inline">\(V\)</span> is the vector of unknown node voltages, and <span class="math-inline">\(I\)</span> is the current source vector.
-            </p>
-            <p class="muted">LU factorization allows AC/DC simulators to factor <span class="math-inline">\(G\)</span> once and sweep thousands of load current excitations rapidly.</p>
-          </article>
-
-          <article class="card app-card">
-            <span class="app-badge">02 &bull; Civil &amp; Mechanical</span>
-            <h3>Structural Engineering</h3>
-            <p>
-              In Finite Element Analysis (FEA) and truss statics, equilibrium produces the global stiffness equation <span class="math-inline">\(Kd = F\)</span>, relating nodal displacements <span class="math-inline">\(d\)</span> to applied forces <span class="math-inline">\(F\)</span>.
-            </p>
-            <p class="muted">Engineers decompose the stiffness matrix <span class="math-inline">\(K = LU\)</span> once to evaluate wind, seismic, and thermal load cases with <span class="math-inline">\(\mathcal{O}(n^2)\)</span> back-substitutions.</p>
-          </article>
-
-          <article class="card app-card">
-            <span class="app-badge">03 &bull; Computational Science</span>
-            <h3>Scientific Computing &amp; PDEs</h3>
-            <p>
-              Implicit finite-difference and finite-volume discretizations of heat conduction, diffusion, and Navier-Stokes equations require solving <span class="math-inline">\(Ax^{n+1} = b(x^n)\)</span> at every time step.
-            </p>
-            <p class="muted">Reusing LU factors across fixed time steps dramatically accelerates long-horizon scientific simulations.</p>
-          </article>
-
-          <article class="card app-card">
-            <span class="app-badge">04 &bull; Macroeconomics</span>
-            <h3>Economic Modelling</h3>
-            <p>
-              Wassily Leontief's Input-Output economic model relates gross sector output <span class="math-inline">\(x\)</span> to final consumer demand <span class="math-inline">\(d\)</span> via <span class="math-inline">\((I - C)x = d\)</span>, where <span class="math-inline">\(C\)</span> is the inter-industry consumption matrix.
-            </p>
-            <p class="muted">Policy analysts factor <span class="math-inline">\((I - C)\)</span> via LU decomposition to simulate multiple demand shock scenarios instantaneously.</p>
-          </article>
-
-          <article class="card app-card full-span">
-            <span class="app-badge">05 &bull; Graphics &amp; Robotics</span>
-            <h3>Computer Simulations &amp; Real-Time Physics</h3>
-            <p>
-              Rigid-body constraint solvers, cloth/soft-body dynamics, and robotic inverse kinematics rely on linear complementarity and Jacobian systems <span class="math-inline">\(J\Delta q = \Delta x\)</span> solved at 60–120 frames per second. Partial-pivoted LU ensures bounded pivot growth and predictable latency per simulation frame.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- J. ABOUT PROJECT SECTION -->
-      <section id="section-about" class="page-section">
-        <div class="section-header">
-          <div>
-            <span class="section-tag">Project Documentation</span>
-            <h2>About This Academic Project</h2>
-          </div>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>Project Title &amp; Objectives</h3>
-            <p><strong>Title:</strong> Numerical Analysis of Linear Systems Using LU Decomposition</p>
-            <ul class="styled-list">
-              <li>Bridge theoretical numerical linear algebra with an interactive computational laboratory.</li>
-              <li>Demonstrate Doolittle LU Decomposition (<span class="math-inline">\(PA = LU\)</span>) with transparent intermediate matrices and substitution derivations.</li>
-              <li>Quantify floating-point accuracy using residuals, factorization norms, condition numbers, and reference comparisons.</li>
-              <li>Visualize matrix sparsity, triangular structure, and numerical error spectra with Matplotlib.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Methodology</h3>
-            <ol class="styled-list">
-              <li><strong>Input Validation:</strong> Enforce square matrices (<span class="math-inline">\(2\times 2\)</span> to <span class="math-inline">\(5\times 5\)</span>), finite real entries, and matching RHS dimensions.</li>
-              <li><strong>Pivoted Factorization:</strong> Execute Doolittle elimination with partial pivoting and singular pivot detection (<span class="math-inline">\(|u_{kk}| \le 10^{-12}\)</span>).</li>
-              <li><strong>Two-Pass Substitution:</strong> Solve <span class="math-inline">\(LY = PB\)</span> and <span class="math-inline">\(UX = Y\)</span> while logging LaTeX derivations.</li>
-              <li><strong>Independent Audit:</strong> Cross-check against <code>numpy.linalg.solve</code> and generate high-DPI plots.</li>
-            </ol>
-          </article>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>Software &amp; Technology Stack</h3>
-            <ul class="styled-list">
-              <li><strong>Backend API:</strong> Python 3.12, FastAPI, Pydantic, Uvicorn</li>
-              <li><strong>Numerical Engine:</strong> NumPy (float64 IEEE-754 double precision)</li>
-              <li><strong>Visualizations:</strong> Matplotlib (Agg server-side rendering to base64 PNG)</li>
-              <li><strong>Frontend UI:</strong> Semantic HTML5, Responsive CSS3, Vanilla JavaScript, KaTeX</li>
-              <li><strong>Verification:</strong> Pytest automated mathematical &amp; API test suite</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Conclusion &amp; References</h3>
-            <p>
-              LU Decomposition with partial pivoting provides a numerically reliable, computationally economical framework for solving dense linear systems, achieving near-machine-epsilon residuals on well-conditioned problems while exposing conditioning risks on Hilbert-like systems.
-            </p>
-            <h4>Academic References</h4>
-            <ul class="styled-list compact-list">
-              <li>Chapra, S. C., &amp; Canale, R. P. <em>Numerical Methods for Engineers</em> (McGraw-Hill).</li>
-              <li>Burden, R. L., &amp; Faires, J. D. <em>Numerical Analysis</em> (Cengage Learning).</li>
-              <li>Golub, G. H., &amp; Van Loan, C. F. <em>Matrix Computations</em> (Johns Hopkins Univ. Press).</li>
-              <li>Trefethen, L. N., &amp; Bau, D. <em>Numerical Linear Algebra</em> (SIAM).</li>
-            </ul>
-          </article>
-        </div>
       </section>
     </main>
   </div>

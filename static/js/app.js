@@ -275,7 +275,7 @@ function clearInputs() {
 }
 
 function renderResults(payload) {
-  const { solution, analysis, visualizations } = payload;
+  const { solution, analysis } = payload;
 
   document.getElementById("resultsContainer").classList.remove("hidden");
 
@@ -413,29 +413,6 @@ function renderResults(payload) {
     })
     .join("");
 
-  // Visualizations
-  if (visualizations && visualizations.matrices_heatmap) {
-    document.getElementById("vizEmptyState").classList.add("hidden");
-    document.getElementById("vizGallery").classList.remove("hidden");
-
-    const img3d = document.getElementById("imgMatrices3d");
-    const imgHeat = document.getElementById("imgMatricesHeatmap");
-    const imgElem = document.getElementById("imgElementsComparison");
-    const imgErr = document.getElementById("imgErrorAnalysis");
-
-    if (img3d && visualizations.matrices_3d) {
-      img3d.src = visualizations.matrices_3d;
-      document.getElementById("downloadMatrices3d").href = visualizations.matrices_3d;
-    }
-    imgHeat.src = visualizations.matrices_heatmap;
-    imgElem.src = visualizations.elements_comparison;
-    imgErr.src = visualizations.error_analysis;
-
-    document.getElementById("downloadHeatmap").href = visualizations.matrices_heatmap;
-    document.getElementById("downloadElements").href = visualizations.elements_comparison;
-    document.getElementById("downloadErrors").href = visualizations.error_analysis;
-  }
-
   // Update interactive 3D Matrix & Planes stages
   if (state.matrix3dStage) state.matrix3dStage.setData(solution);
   if (state.planes3dStage) state.planes3dStage.setData(solution);
@@ -462,7 +439,7 @@ async function solveCurrentSystem() {
         A: inputs.A,
         B: inputs.B,
         expected_solution: inputs.expected_solution,
-        include_plots: true,
+        include_plots: false,
       }),
     });
 
