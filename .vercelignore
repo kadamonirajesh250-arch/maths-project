@@ -1,0 +1,9 @@
+.venv/
+venv/
+tests/
+__pycache__/
+.pytest_cache/
+.git/
+requirements-dev.txt
+pyproject.toml
+README.md
