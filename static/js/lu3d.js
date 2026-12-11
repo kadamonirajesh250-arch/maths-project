@@ -42,9 +42,11 @@
 
   function setupHiDPICanvas(canvas) {
     const rect = canvas.getBoundingClientRect();
+    // Skip hidden canvases (display: none) to avoid runaway DPR resizing
+    if (rect.width < 10 || rect.height < 10) return null;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(280, Math.floor(rect.width || canvas.width || 600));
-    const h = Math.max(220, Math.floor(rect.height || canvas.height || 360));
+    const w = Math.floor(rect.width);
+    const h = Math.floor(rect.height);
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -181,8 +183,13 @@
     let start = performance.now();
 
     function frame(now) {
+      const surface = setupHiDPICanvas(canvas);
+      if (!surface) {
+        requestAnimationFrame(frame);
+        return;
+      }
       const t = (now - start) * 0.001;
-      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      const { ctx, width, height } = surface;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -288,10 +295,14 @@
       }
 
       // Stage label chip inside canvas
-      ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-      ctx.beginPath();
-      ctx.roundRect?.(12, 12, 178, 30, 8);
-      ctx.fill();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(12, 12, 238, 30, 8);
+        ctx.fill();
+      } else {
+        ctx.fillRect(12, 12, 238, 30);
+      }
       ctx.fillStyle = "#e0f2fe";
       ctx.font = "600 12px Inter, sans-serif";
       ctx.fillText(`3D Live Morph: ${activeLabel}`, 22, 31);
@@ -419,7 +430,9 @@
     }
 
     _render() {
-      const { ctx, width, height } = setupHiDPICanvas(this.canvas);
+      const surface = setupHiDPICanvas(this.canvas);
+      if (!surface) return;
+      const { ctx, width, height } = surface;
       ctx.clearRect(0, 0, width, height);
 
       const n = this.solution.dimension;
@@ -619,7 +632,9 @@
     }
 
     _render(now) {
-      const { ctx, width, height } = setupHiDPICanvas(this.canvas);
+      const surface = setupHiDPICanvas(this.canvas);
+      if (!surface) return;
+      const { ctx, width, height } = surface;
       ctx.clearRect(0, 0, width, height);
 
       const elapsed = (now - this.revealStart) * 0.001;

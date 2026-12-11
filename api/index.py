@@ -1,3 +1,10 @@
 """Vercel serverless entry point exporting the FastAPI application."""
 
-from app import app  # noqa: F401
+from pathlib import Path
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from app import app  # noqa: E402, F401

@@ -154,6 +154,9 @@ def test_fastapi_endpoints() -> None:
     assert home_res.status_code == 200
     assert "LU Decomposition" in home_res.text
 
+    fav_res = client.get("/favicon.ico")
+    assert fav_res.status_code == 200
+
     lu3d_res = client.get("/static/js/lu3d.js")
     assert lu3d_res.status_code == 200
     assert "LU3DMatrixStage" in lu3d_res.text
