@@ -2,10 +2,42 @@
  * Frontend controller for Numerical Analysis of Linear Systems Using LU Decomposition
  */
 
+const CLOUD_API_ORIGIN = "https://maths-project-three.vercel.app";
+
 const state = {
   size: 3,
   examples: [],
 };
+
+async function apiFetch(path, options = {}) {
+  const isFileProtocol = window.location.protocol === "file:";
+  const isLocalHost =
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost";
+
+  if (isFileProtocol) {
+    return fetch(`${CLOUD_API_ORIGIN}${path}`, options);
+  }
+
+  try {
+    return await fetch(path, options);
+  } catch (err) {
+    // If local server stopped/restarted, transparently fall back to deployed Vercel API
+    if (isLocalHost) {
+      return fetch(`${CLOUD_API_ORIGIN}${path}`, options);
+    }
+    throw err;
+  }
+}
+
+async function readJsonSafe(response) {
+  const text = await response.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch (_) {
+    return { detail: text || `Server returned status ${response.status}` };
+  }
+}
 
 const DEFAULT_3X3 = {
   A: [
@@ -432,7 +464,7 @@ async function solveCurrentSystem() {
 
   setLoading(true);
   try {
-    const response = await fetch("/api/solve", {
+    const response = await apiFetch("/api/solve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -443,13 +475,19 @@ async function solveCurrentSystem() {
       }),
     });
 
-    const data = await response.json();
+    const data = await readJsonSafe(response);
     if (!response.ok) {
-      throw new Error(data.detail || "Unable to solve the linear system.");
+      throw new Error(data.detail || `Unable to solve the linear system (HTTP ${response.status}).`);
     }
     renderResults(data);
+    checkApiHealth();
   } catch (err) {
-    showError(err.message || "Network or calculation error occurred.");
+    const rawMsg = err?.message || "";
+    const friendlyMsg =
+      rawMsg === "Failed to fetch" || err instanceof TypeError
+        ? "Unable to reach the solver backend. Please verify your internet connection or restart the local server."
+        : rawMsg || "Network or calculation error occurred.";
+    showError(friendlyMsg);
     document.getElementById("resultsContainer").classList.add("hidden");
   } finally {
     setLoading(false);
@@ -479,9 +517,9 @@ function loadExampleIntoCalculator(example, autoSolve = true) {
 
 async function fetchExamples() {
   try {
-    const res = await fetch("/api/examples");
+    const res = await apiFetch("/api/examples");
     if (!res.ok) throw new Error("Failed to load examples");
-    const data = await res.json();
+    const data = await readJsonSafe(res);
     state.examples = data.examples || [];
 
     const select = document.getElementById("quickExampleSelect");
@@ -522,8 +560,9 @@ async function fetchExamples() {
 async function checkApiHealth() {
   const dot = document.getElementById("apiStatusDot");
   const txt = document.getElementById("apiStatusText");
+  dot.classList.remove("online", "offline");
   try {
-    const res = await fetch("/api/health");
+    const res = await apiFetch("/api/health");
     if (res.ok) {
       dot.classList.add("online");
       txt.textContent = "Solver API Online";
