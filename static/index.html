@@ -64,14 +64,11 @@
       <section id="section-home" class="page-section active">
         <div class="hero-card hero-grid">
           <div class="hero-copy">
-            <div class="hero-eyebrow">Academic Numerical Computing Project</div>
+            <div class="hero-eyebrow">LU Decomposition Lab</div>
             <h2 class="hero-title">Numerical Analysis of Linear Systems Using LU Decomposition</h2>
             <p class="hero-lead">
-              An interactive 3D computational platform demonstrating how systems of linear equations
-              <span class="math-inline">\(AX = B\)</span> are factored into unit lower triangular
-              (<span class="math-inline">\(L\)</span>) and upper triangular (<span class="math-inline">\(U\)</span>)
-              matrices using <strong>Doolittle's method with partial pivoting</strong> (<span class="math-inline">\(PA = LU\)</span>),
-              complete with live 3D matrix morphing, geometric plane intersections, and error diagnostics.
+              Solve <span class="math-inline">\(AX = B\)</span> step by step using Doolittle's
+              <span class="math-inline">\(PA = LU\)</span> method with 3D animations and error diagnostics.
             </p>
             <div class="hero-actions">
               <button class="btn btn-primary" data-nav="calculator">Open LU Calculator</button>
@@ -84,52 +81,21 @@
           </div>
         </div>
 
-        <div class="stats-grid">
+        <div class="card-grid three-col">
           <article class="stat-card">
-            <div class="stat-label">Factorization Method</div>
-            <div class="stat-value">Doolittle PA = LU</div>
-            <p class="stat-desc">Unit diagonal <span class="math-inline">\(L_{ii} = 1\)</span> with row pivoting for numerical stability.</p>
-          </article>
-          <article class="stat-card">
-            <div class="stat-label">Supported Dimensions</div>
-            <div class="stat-value">2&times;2 to 5&times;5</div>
-            <p class="stat-desc">Dynamic equation grids with real-time validation and exact comparison.</p>
+            <div class="stat-label">01 &bull; Factorization</div>
+            <div class="stat-value">PA = LU</div>
+            <p class="stat-desc">Splits <span class="math-inline">\(A\)</span> into unit lower <span class="math-inline">\(L\)</span> and upper <span class="math-inline">\(U\)</span> with partial pivoting.</p>
           </article>
           <article class="stat-card">
-            <div class="stat-label">Verification Engine</div>
-            <div class="stat-value">NumPy + Residuals</div>
-            <p class="stat-desc">Computes <span class="math-inline">\(\|AX-B\|_2\)</span>, <span class="math-inline">\(\|PA-LU\|_F\)</span>, and condition number <span class="math-inline">\(\kappa_2(A)\)</span>.</p>
+            <div class="stat-label">02 &bull; Two-Step Solve</div>
+            <div class="stat-value">LY = PB, UX = Y</div>
+            <p class="stat-desc">Forward and backward substitution with clear mathematical steps.</p>
           </article>
           <article class="stat-card">
-            <div class="stat-label">3D Visualization</div>
-            <div class="stat-value">Interactive 3D</div>
-            <p class="stat-desc">Live 3D matrix step playback and geometric equation plane intersections.</p>
-          </article>
-        </div>
-
-        <div class="card-grid two-col">
-          <article class="card">
-            <h3>How the Workflow Operates</h3>
-            <ol class="styled-list">
-              <li><strong>Input or Select System:</strong> Enter coefficients for <span class="math-inline">\(A\)</span> and <span class="math-inline">\(B\)</span> (or pick an engineering example).</li>
-              <li><strong>Factorize <span class="math-inline">\(PA = LU\)</span>:</strong> Apply Doolittle elimination with partial pivoting to prevent zero/small pivots.</li>
-              <li><strong>Two-Stage Solve:</strong> Solve <span class="math-inline">\(LY = PB\)</span> via forward substitution, then <span class="math-inline">\(UX = Y\)</span> via backward substitution.</li>
-              <li><strong>Audit Accuracy &amp; 3D Geometry:</strong> Inspect residuals, relative errors, condition numbers, and live 3D animations.</li>
-            </ol>
-          </article>
-
-          <article class="card">
-            <h3>Quick Navigation</h3>
-            <div class="quick-nav-grid">
-              <button class="quick-tile" data-nav="calculator">
-                <strong>Interactive Solver</strong>
-                <span>Step-by-step elimination, 3D stage &amp; substitutions</span>
-              </button>
-              <button class="quick-tile" data-nav="examples">
-                <strong>Example Problems</strong>
-                <span>6 verified 2&times;2 to 5&times;5 benchmark systems</span>
-              </button>
-            </div>
+            <div class="stat-label">03 &bull; Accuracy &amp; 3D</div>
+            <div class="stat-value">Errors &amp; 3D View</div>
+            <p class="stat-desc">Checks residuals, condition number, and 3D plane intersections.</p>
           </article>
         </div>
       </section>
