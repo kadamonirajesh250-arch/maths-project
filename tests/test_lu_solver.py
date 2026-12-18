@@ -152,7 +152,7 @@ def test_fastapi_endpoints() -> None:
     """Verify root page, static 3D assets, health, examples, and /api/solve endpoints."""
     home_res = client.get("/")
     assert home_res.status_code == 200
-    assert "LU Decomposition Lab" in home_res.text
+    assert "MatrixVision" in home_res.text
     for sec in ("section-home", "section-calculator", "section-steps", "section-visualization", "section-examples"):
         assert sec in home_res.text
     assert "section-about" not in home_res.text

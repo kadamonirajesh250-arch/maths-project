@@ -1,5 +1,5 @@
 /**
- * Interactive 3D & Animated Mathematical Canvas Engine for LU Decomposition Lab
+ * Interactive 3D & Animated Mathematical Canvas Engine for MatrixVision – Numerical Computing Lab
  * Zero external dependencies — supports desktop mouse, wheel, and mobile touch/pinch.
  */
 

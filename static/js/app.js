@@ -1,5 +1,5 @@
 /**
- * Frontend controller for LU Decomposition Lab
+ * Frontend controller for MatrixVision – Numerical Computing Lab
  * Manages navigation, calculator inputs, 8-stage step explanations, 3D scenes, and examples.
  */
 
