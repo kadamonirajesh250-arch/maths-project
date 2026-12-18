@@ -153,8 +153,9 @@ def test_fastapi_endpoints() -> None:
     home_res = client.get("/")
     assert home_res.status_code == 200
     assert "LU Decomposition Lab" in home_res.text
-    for sec in ("section-home", "section-calculator", "section-steps", "section-visualization", "section-examples", "section-about"):
+    for sec in ("section-home", "section-calculator", "section-steps", "section-visualization", "section-examples"):
         assert sec in home_res.text
+    assert "section-about" not in home_res.text
 
     fav_res = client.get("/favicon.ico")
     assert fav_res.status_code == 200
