@@ -55,6 +55,10 @@
   function attachOrbitControls(canvas, cam, onInteract) {
     const activePointers = new Map();
     let lastPinchDist = null;
+    cam.hoverYaw = 0;
+    cam.hoverPitch = 0;
+    cam.targetHoverYaw = 0;
+    cam.targetHoverPitch = 0;
 
     canvas.addEventListener("pointerdown", (e) => {
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -67,6 +71,19 @@
     });
 
     canvas.addEventListener("pointermove", (e) => {
+      if (activePointers.size === 0) {
+        if (e.pointerType !== "touch") {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            cam.targetHoverYaw = nx * Math.PI * 0.9;
+            cam.targetHoverPitch = ny * 0.75;
+          }
+        }
+        return;
+      }
+
       if (!activePointers.has(e.pointerId)) return;
       const prev = activePointers.get(e.pointerId);
       const dx = e.clientX - prev.x;
@@ -92,6 +109,10 @@
     };
     canvas.addEventListener("pointerup", releasePointer);
     canvas.addEventListener("pointercancel", releasePointer);
+    canvas.addEventListener("pointerleave", () => {
+      cam.targetHoverYaw = 0;
+      cam.targetHoverPitch = 0;
+    });
 
     canvas.addEventListener(
       "wheel",
@@ -101,6 +122,15 @@
       },
       { passive: false }
     );
+  }
+
+  function getRenderCamera(cam) {
+    return {
+      yaw: cam.yaw + (cam.hoverYaw || 0),
+      pitch: clamp(cam.pitch + (cam.hoverPitch || 0), -1.25, 1.25),
+      distance: cam.distance,
+      zoom: cam.zoom,
+    };
   }
 
   function drawCuboid(ctx, cam, w, h, cx, cz, halfW, yBottom, yTop, palette) {
@@ -465,7 +495,14 @@
     }
 
     resetCamera() {
-      this.cam = { yaw: -0.68, pitch: 0.5, distance: 8.2, zoom: 1.95 };
+      this.cam.yaw = -0.68;
+      this.cam.pitch = 0.5;
+      this.cam.distance = 8.2;
+      this.cam.zoom = 1.95;
+      this.cam.hoverYaw = 0;
+      this.cam.hoverPitch = 0;
+      this.cam.targetHoverYaw = 0;
+      this.cam.targetHoverPitch = 0;
       this.autoRotate = true;
     }
 
@@ -500,6 +537,8 @@
         if (this.autoRotate) {
           this.cam.yaw += 0.0045;
         }
+        this.cam.hoverYaw = lerp(this.cam.hoverYaw || 0, this.cam.targetHoverYaw || 0, 0.12);
+        this.cam.hoverPitch = lerp(this.cam.hoverPitch || 0, this.cam.targetHoverPitch || 0, 0.12);
 
         const n = this.solution.dimension;
         for (let i = 0; i < n; i++) {
@@ -517,6 +556,7 @@
       const surface = setupHiDPICanvas(this.canvas);
       if (!surface) return;
       const { ctx, width, height } = surface;
+      const viewCam = getRenderCamera(this.cam);
       ctx.clearRect(0, 0, width, height);
 
       const n = this.solution.dimension;
@@ -535,15 +575,15 @@
       ctx.lineWidth = 1;
       for (let k = 0; k <= n; k++) {
         const pos = -halfSpan + (k * (2 * halfSpan)) / n;
-        const p1 = project3D({ x: pos, y: 0, z: -halfSpan }, this.cam, width, height);
-        const p2 = project3D({ x: pos, y: 0, z: halfSpan }, this.cam, width, height);
+        const p1 = project3D({ x: pos, y: 0, z: -halfSpan }, viewCam, width, height);
+        const p2 = project3D({ x: pos, y: 0, z: halfSpan }, viewCam, width, height);
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
 
-        const p3 = project3D({ x: -halfSpan, y: 0, z: pos }, this.cam, width, height);
-        const p4 = project3D({ x: halfSpan, y: 0, z: pos }, this.cam, width, height);
+        const p3 = project3D({ x: -halfSpan, y: 0, z: pos }, viewCam, width, height);
+        const p4 = project3D({ x: halfSpan, y: 0, z: pos }, viewCam, width, height);
         ctx.beginPath();
         ctx.moveTo(p3.x, p3.y);
         ctx.lineTo(p4.x, p4.y);
@@ -557,7 +597,7 @@
           const cx = (j - (n - 1) / 2) * spacing;
           const cz = (i - (n - 1) / 2) * spacing;
           const normH = (val / maxAbs) * 2.1;
-          const p = project3D({ x: cx, y: normH * 0.5, z: cz }, this.cam, width, height);
+          const p = project3D({ x: cx, y: normH * 0.5, z: cz }, viewCam, width, height);
           cells.push({ i, j, val, normH, cx, cz, depth: p.depth });
         }
       }
@@ -601,7 +641,7 @@
 
         drawCuboid(
           ctx,
-          this.cam,
+          viewCam,
           width,
           height,
           c.cx,
@@ -615,7 +655,7 @@
         if (n <= 4 || Math.abs(c.val) > 1e-3) {
           const topPt = project3D(
             { x: c.cx, y: isPos ? heightH + 0.16 : -heightH - 0.16, z: c.cz },
-            this.cam,
+            viewCam,
             width,
             height
           );
@@ -669,7 +709,14 @@
     }
 
     resetCamera() {
-      this.cam = { yaw: -0.72, pitch: 0.42, distance: 7.5, zoom: 1.95 };
+      this.cam.yaw = -0.72;
+      this.cam.pitch = 0.42;
+      this.cam.distance = 7.5;
+      this.cam.zoom = 1.95;
+      this.cam.hoverYaw = 0;
+      this.cam.hoverPitch = 0;
+      this.cam.targetHoverYaw = 0;
+      this.cam.targetHoverPitch = 0;
       this.autoRotate = true;
       this.revealStart = performance.now();
     }
@@ -708,6 +755,8 @@
         if (this.autoRotate) {
           this.cam.yaw += 0.005;
         }
+        this.cam.hoverYaw = lerp(this.cam.hoverYaw || 0, this.cam.targetHoverYaw || 0, 0.12);
+        this.cam.hoverPitch = lerp(this.cam.hoverPitch || 0, this.cam.targetHoverPitch || 0, 0.12);
         this._render(now);
       }
       requestAnimationFrame(this._loop);
@@ -717,6 +766,7 @@
       const surface = setupHiDPICanvas(this.canvas);
       if (!surface) return;
       const { ctx, width, height } = surface;
+      const viewCam = getRenderCamera(this.cam);
       ctx.clearRect(0, 0, width, height);
 
       const elapsed = (now - this.revealStart) * 0.001;
@@ -737,10 +787,10 @@
         { pt: { x: 0, y: axisLen, z: 0 }, label: n === 2 ? "z" : "x3", color: "#fbbf24" },
       ];
 
-      const origin = project3D({ x: 0, y: 0, z: 0 }, this.cam, width, height);
+      const origin = project3D({ x: 0, y: 0, z: 0 }, viewCam, width, height);
       for (const ax of axes) {
-        const neg = project3D({ x: -ax.pt.x, y: -ax.pt.y, z: -ax.pt.z }, this.cam, width, height);
-        const pos = project3D(ax.pt, this.cam, width, height);
+        const neg = project3D({ x: -ax.pt.x, y: -ax.pt.y, z: -ax.pt.z }, viewCam, width, height);
+        const pos = project3D(ax.pt, viewCam, width, height);
         ctx.strokeStyle = "rgba(148, 163, 184, 0.38)";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -762,7 +812,7 @@
         const c = n >= 3 ? A[i][2] : 0;
         const pts = this._buildPlaneQuad(a, b, c, eased);
         if (!pts) continue;
-        const projPts = pts.map((p) => project3D(p, this.cam, width, height));
+        const projPts = pts.map((p) => project3D(p, viewCam, width, height));
         const avgDepth = projPts.reduce((s, p) => s + p.depth, 0) / 4;
         quads.push({ i, projPts, avgDepth, style: planeColors[i] });
       }
